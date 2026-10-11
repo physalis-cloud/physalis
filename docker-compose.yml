@@ -9,7 +9,7 @@ services:
     # Docker refuse de taguer un build local avec une référence qui contient un
     # digest (« build tag cannot contain a digest ») — les deux ne peuvent pas
     # cohabiter dans ce fichier.
-    image: ghcr.io/physalis-cloud/physalis:1.7.0@sha256:26606ccde26c59559b60ffddeb7aec8558282ad049169eb3b800468d91be38db
+    image: ghcr.io/physalis-cloud/physalis:1.7.1@sha256:2af2222d45560a6ba7034db97e007ee8e96ab4248a170533ab109f7d0eebce72
     container_name: physalis
     restart: unless-stopped
     env_file: .env
