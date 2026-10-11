@@ -9,6 +9,36 @@ pendant la mise à jour. Lisez-les avant de lancer `docker compose up -d`.
 
 ---
 
+## [1.7.1] — 2026-10-11
+
+Version de correctifs de sécurité, sans changement fonctionnel ni migration de
+base. Mettez à jour avec le `docker-compose.yml` de cette version : il épingle
+la nouvelle image par son empreinte (`@sha256:…`).
+
+### Sécurité
+
+- `next` monte en 15.5.27, ce qui ferme
+  [GHSA-4jqv-mc3x-m676](https://github.com/advisories/GHSA-4jqv-mc3x-m676) et
+  [GHSA-mcj8-r9mp-w47p](https://github.com/advisories/GHSA-mcj8-r9mp-w47p)
+  (empoisonnement du cache des pages statiques et ISR dans les applications
+  auto-hébergées).
+- `sharp` monte en 0.35.5, ce qui ferme
+  [GHSA-wq5f-xc86-pv6w](https://github.com/advisories/GHSA-wq5f-xc86-pv6w)
+  (faille de la dépendance librsvg).
+- `source-map-js` monte en 1.2.2, ce qui ferme
+  [GHSA-68fv-2mgg-jv7q](https://github.com/advisories/GHSA-68fv-2mgg-jv7q)
+  (déni de service par des offsets de section forgés).
+- Outillage de test : `vitest` passe en 5.0.3, ce qui retire `tinypool`
+  ([GHSA-5gmw-xhrv-c9v3](https://github.com/advisories/GHSA-5gmw-xhrv-c9v3),
+  [GHSA-85c8-ppgw-ccpr](https://github.com/advisories/GHSA-85c8-ppgw-ccpr)) et
+  ferme [GHSA-82fw-gwwq-j7x9](https://github.com/advisories/GHSA-82fw-gwwq-j7x9).
+  Ces dépendances de développement ne sont pas dans l'image publiée.
+
+> ℹ️ Les correctifs `sharp` et `source-map-js` avaient été publiés le
+> 2026-10-07 sous le tag `:1.7.0`, que la CI a reconstruit sans changer de
+> version. Le `docker-compose.yml` de la 1.7.0 épingle l'image d'origine, sans
+> ces correctifs : c'est cette 1.7.1 qui les apporte à une installation épinglée.
+
 ## [1.7.0] — 2026-10-05
 
 > ⚠️ **Vous venez de la 1.6.0 ou d'une version antérieure ?** Lisez d'abord la

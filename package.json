@@ -1,6 +1,6 @@
 {
   "name": "physalis",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -41,7 +41,7 @@
     "@eslint/eslintrc": "^3.3.5",
     "@playwright/test": "^1.60.0",
     "@types/bcryptjs": "^2.4.6",
-    "@types/node": "^20",
+    "@types/node": "^22.20.4",
     "@types/pg": "^8.20.0",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
@@ -53,7 +53,7 @@
     "postcss": "^8.5.23",
     "tailwindcss": "^3.4.19",
     "typescript": "^5",
-    "vitest": "^3.2.4"
+    "vitest": "^5.0.3"
   },
   "overrides": {
     "axios": "^1.20.0",

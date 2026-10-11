@@ -9,7 +9,7 @@
 
 [Français](README.md) · **English** · [Español](README.es.md)
 
-> **Version 1.7.0** · Hosted, managed version: [physalis.cloud](https://physalis.cloud) · Bugs and feedback: [open an issue](https://github.com/physalis-cloud/physalis/issues)
+> **Version 1.7.1** · Hosted, managed version: [physalis.cloud](https://physalis.cloud) · Bugs and feedback: [open an issue](https://github.com/physalis-cloud/physalis/issues)
 
 ---
 
