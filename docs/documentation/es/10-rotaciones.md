@@ -125,6 +125,13 @@ proveedor y luego, mediante la **rotación inmediata** del modal, **genera o
 introduce** el nuevo valor: Physalis lo guarda y archiva el anterior. Adecuado
 para claves externas, tokens, contraseñas compartidas.
 
+**Vencimiento exacto** (secretos de entorno): en Recordatorio, el campo
+**«Vencimiento»** fija la fecha del próximo recordatorio, por ejemplo la **fecha
+de caducidad** de un token de GitHub o de una clave de proveedor, en lugar de
+«hoy + intervalo». El aviso previo se envía antes de esa fecha. Una vez renovada
+y guardada la credencial, el **intervalo** vuelve a aplicarse para el siguiente
+vencimiento: indique la nueva fecha de caducidad si es distinta.
+
 ## Rotación vía hook (Webhook)
 
 La rotación de **cuentas admin/usuario** está bloqueada por el **hashing**: solo

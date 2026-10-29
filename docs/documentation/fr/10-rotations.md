@@ -124,6 +124,13 @@ puis, via la **rotation immédiate** de la modale, vous **générez ou saisissez
 la nouvelle valeur : Physalis l'enregistre et archive l'ancienne. Adapté aux
 clés tierces, tokens, mots de passe partagés.
 
+**Échéance précise** (secrets d'environnement) : en Rappel, le champ
+**« Échéance »** fixe la date du prochain rappel, par exemple la **date
+d'expiration** d'un token GitHub ou d'une clé fournisseur, au lieu de
+« aujourd'hui + intervalle ». Le préavis part avant cette date. Une fois le
+credential renouvelé et enregistré, l'**intervalle** reprend pour l'échéance
+suivante : remettez la nouvelle date d'expiration si elle diffère.
+
 ## Rotation par hook (Webhook)
 
 La rotation des **comptes admin/utilisateurs** est bloquée par le **hashing** :

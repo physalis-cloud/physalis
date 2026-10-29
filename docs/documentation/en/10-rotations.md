@@ -123,6 +123,13 @@ via the modal's **immediate rotation**, you **generate or enter** the new value:
 Physalis stores it and archives the old one. Suited to third-party keys, tokens,
 shared passwords.
 
+**Exact due date** (environment secrets): in Reminder mode, the **"Due date"**
+field sets the date of the next reminder, for instance the **expiry date** of a
+GitHub token or a provider key, instead of "today + interval". The advance
+notice is sent before that date. Once the credential is renewed and saved, the
+**interval** applies again for the next due date: enter the new expiry date if it
+differs.
+
 ## Rotation via hook (Webhook)
 
 Rotating **admin/user accounts** is blocked by **hashing**: only the application
