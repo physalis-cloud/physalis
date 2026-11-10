@@ -174,12 +174,23 @@ ellas, en lugar de vaciarlas en silencio.
 ## Importar desde otro gestor
 
 El botón **«Importar»** de la bóveda personal acepta una exportación CSV de
-**Bitwarden**, de **Chrome** o un CSV genérico. Las carpetas de Bitwarden se
-convierten en colecciones. Se muestra una vista previa antes de guardar nada.
+**Bitwarden**, de **1Password**, de **LastPass**, de **Proton Pass**, de
+**Chrome** o un CSV genérico. El formato se reconoce automáticamente, y se
+muestra una vista previa antes de guardar nada.
 
-Se importan las credenciales y las **notas seguras** de Bitwarden (que pasan a
-ser entradas de tipo Nota). Las tarjetas y las identidades se omiten: ningún
-tipo de la bóveda las representa.
+| Desde | Qué se conserva |
+|---|---|
+| Bitwarden | Credenciales, códigos 2FA, notas seguras, carpetas (→ colecciones), favoritos |
+| 1Password | Credenciales, códigos 2FA, primera etiqueta (→ colección), favoritos |
+| LastPass | Credenciales, códigos 2FA, notas seguras, carpetas (→ colecciones), favoritos |
+| Proton Pass | Credenciales, códigos 2FA, notas, bóvedas (→ colecciones) |
+| Chrome | Credenciales |
+
+Las notas pasan a ser entradas de tipo Nota. Las tarjetas, las identidades y
+los alias se omiten: ningún tipo de la bóveda los representa.
+
+Solo se lee la exportación **CSV**. En 1Password, elija el formato CSV y no
+`.1pux`; en Proton Pass, exporte en CSV y no en ZIP.
 
 ## Leer entradas desde la extensión de navegador
 

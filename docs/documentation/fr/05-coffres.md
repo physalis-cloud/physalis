@@ -176,12 +176,23 @@ n'apparaît pas sur elles, plutôt que de les vider en silence.
 ## Importer depuis un autre gestionnaire
 
 Le bouton **« Importer »** du coffre personnel accepte un export CSV de
-**Bitwarden**, de **Chrome**, ou un CSV générique. Les dossiers Bitwarden
-deviennent des collections. Un aperçu est affiché avant tout enregistrement.
+**Bitwarden**, de **1Password**, de **LastPass**, de **Proton Pass**, de
+**Chrome**, ou un CSV générique. Le format est reconnu automatiquement, et un
+aperçu est affiché avant tout enregistrement.
 
-Sont importés les identifiants et les **notes sécurisées** Bitwarden (elles
-deviennent des entrées de type Note). Les cartes bancaires et les identités
-sont ignorées : aucun type du coffre ne les représente.
+| Depuis | Ce qui est repris |
+|---|---|
+| Bitwarden | Identifiants, codes 2FA, notes sécurisées, dossiers (→ collections), favoris |
+| 1Password | Identifiants, codes 2FA, première étiquette (→ collection), favoris |
+| LastPass | Identifiants, codes 2FA, notes sécurisées, dossiers (→ collections), favoris |
+| Proton Pass | Identifiants, codes 2FA, notes, coffres (→ collections) |
+| Chrome | Identifiants |
+
+Les notes deviennent des entrées de type Note. Les cartes bancaires, les
+identités et les alias sont ignorés : aucun type du coffre ne les représente.
+
+Seul l'export **CSV** est lu. Chez 1Password, choisissez le format CSV et non
+`.1pux` ; chez Proton Pass, exportez en CSV et non en ZIP.
 
 ## Lecture par l'extension navigateur
 

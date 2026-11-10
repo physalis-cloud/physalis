@@ -174,11 +174,23 @@ than emptying them silently.
 ## Import from another password manager
 
 The personal vault's **"Import"** button accepts a CSV export from
-**Bitwarden**, from **Chrome**, or a generic CSV. Bitwarden folders become
-collections. A preview is shown before anything is saved.
+**Bitwarden**, **1Password**, **LastPass**, **Proton Pass**, **Chrome**, or a
+generic CSV. The format is detected automatically, and a preview is shown
+before anything is saved.
 
-Logins and Bitwarden **secure notes** are imported (notes become entries of
-type Note). Cards and identities are skipped: no vault type represents them.
+| From | What is carried over |
+|---|---|
+| Bitwarden | Logins, 2FA codes, secure notes, folders (→ collections), favourites |
+| 1Password | Logins, 2FA codes, first tag (→ collection), favourites |
+| LastPass | Logins, 2FA codes, secure notes, folders (→ collections), favourites |
+| Proton Pass | Logins, 2FA codes, notes, vaults (→ collections) |
+| Chrome | Logins |
+
+Notes become entries of type Note. Cards, identities and aliases are skipped:
+no vault type represents them.
+
+Only the **CSV** export is read. In 1Password, choose the CSV format rather
+than `.1pux`; in Proton Pass, export as CSV rather than ZIP.
 
 ## Reading entries from the browser extension
 
