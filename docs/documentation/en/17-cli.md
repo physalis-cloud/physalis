@@ -159,11 +159,31 @@ The JSON holds one object per account: `name`, `username`, `password`. With
 ignored by git, and it is written readable by you only (`0600`).
 
 - It needs a `physalis login` session: a machine token (`sv_…`) cannot read
-  these accounts, and neither can an AI agent session.
+  these accounts. An AI agent session cannot read them in plaintext; it can
+  **use** them with `physalis run --accounts` (see below).
 - Same rights as the "Reveal" button in the interface; each account returned
   shows up in the audit log (`ACCOUNT_REVEAL`, via the CLI session).
 - Accounts that are not allowed are never returned: the CLI only tells you how
   many there are, so you know what to tick.
+
+### Injecting the accounts into a command: `physalis run --accounts`
+
+Rather than writing a file, `physalis run --accounts` adds the CLI-readable
+accounts to the command's variables, next to the secrets:
+
+```bash
+physalis run --accounts -- npm run test:e2e
+physalis run --accounts --tag test -- npx playwright test
+```
+
+Each account gives two variables, `<ACCOUNT>_USERNAME` and `<ACCOUNT>_PASSWORD`
+("Admin CR" → `ADMIN_CR_USERNAME`, `ADMIN_CR_PASSWORD`). A secret with the same
+name keeps priority, and the CLI says so. Passwords are masked along with the
+secrets when masking is on (`--mask`, always for an AI agent). If no account is
+allowed, the command is not started.
+
+This is **the only way for an AI agent to use these accounts**, and only if you
+allowed it when approving its session (see below).
 
 ## Working with an AI agent (Claude Code)
 
@@ -198,6 +218,20 @@ its colours and interactive prompts).
 > splitting) would still see it: no injection tool can prevent that. Masking
 > and the deny rules prevent accidents; what really bounds the agent is its
 > scope, chosen by you and limited to development.
+
+**Test accounts for the agent.** Under each ticked project, the approval page
+also offers **"App accounts"**, unticked by default (it only shows when the
+project has CLI-readable accounts). Ticked, the agent can run
+`physalis run --accounts -- <command>`: it receives the project's "Readable by
+the CLI" accounts, except those linked to a non-development environment, with
+passwords masked in its output. It cannot run `physalis accounts`, which would
+show them in plaintext. Each account received is logged as read by the agent. A
+session approved without this box has no access: to add it, run
+`physalis login --ai` again.
+
+As with secrets, masking prevents accidents; it does not stop a determined
+agent from reading these passwords. Only tick "Readable by the CLI" on test
+accounts.
 
 ## SSH agent: connect without a key on disk
 

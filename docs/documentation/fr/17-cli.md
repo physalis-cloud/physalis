@@ -165,11 +165,31 @@ Le JSON contient un objet par compte : `name`, `username`, `password`. Avec
 par git, et il est écrit lisible par vous seul (`0600`).
 
 - Il faut une session `physalis login` : un token machine (`sv_…`) ne lit pas
-  ces comptes, et une session d'agent IA non plus.
+  ces comptes. Une session d'agent IA ne les lit pas en clair ; elle peut les
+  **utiliser** avec `physalis run --accounts` (voir ci-dessous).
 - Mêmes droits que le bouton « Révéler » de l'interface ; chaque compte rendu
   apparaît dans le journal d'audit (`ACCOUNT_REVEAL`, via la session CLI).
 - Les comptes non autorisés ne sont jamais rendus : la CLI dit seulement
   combien il y en a, pour que vous sachiez quoi cocher.
+
+### Injecter les comptes dans une commande : `physalis run --accounts`
+
+Plutôt que d'écrire un fichier, `physalis run --accounts` ajoute les comptes
+lisibles par la CLI aux variables de la commande, à côté des secrets :
+
+```bash
+physalis run --accounts -- npm run test:e2e
+physalis run --accounts --tag test -- npx playwright test
+```
+
+Chaque compte donne deux variables, `<COMPTE>_USERNAME` et `<COMPTE>_PASSWORD`
+(« Admin CR » → `ADMIN_CR_USERNAME`, `ADMIN_CR_PASSWORD`). Un secret du même nom
+garde la priorité, et la CLI le signale. Les mots de passe sont masqués avec les
+secrets quand le masquage est actif (`--mask`, d'office chez un agent IA). Si
+aucun compte n'est autorisé, la commande n'est pas lancée.
+
+C'est **la seule façon pour un agent IA d'utiliser ces comptes**, et seulement
+si vous l'avez permis en approuvant sa session (voir ci-dessous).
 
 ## Travailler avec un agent IA (Claude Code)
 
@@ -205,6 +225,20 @@ alors ses couleurs et ses invites interactives).
 > l'empêcher. Le masquage et les règles de refus évitent l'accident ; ce qui
 > borne réellement l'agent, c'est son périmètre, choisi par vous et limité au
 > développement.
+
+**Comptes de test pour l'agent.** Sous chaque projet coché, la page
+d'approbation propose aussi **« Comptes applicatifs »**, décochée par défaut
+(elle n'apparaît que si le projet a des comptes lisibles par la CLI). Cochée,
+l'agent peut lancer `physalis run --accounts -- <commande>` : il reçoit les
+comptes « Lisible par la CLI » du projet, sauf ceux rattachés à un environnement
+hors développement, mots de passe masqués dans sa sortie. Il ne peut pas lancer
+`physalis accounts`, qui les afficherait en clair. Chaque compte reçu est tracé
+comme lu par l'agent. Une session approuvée sans cette case n'y a pas accès :
+pour l'ajouter, relancez `physalis login --ai`.
+
+Comme pour les secrets, le masquage évite l'accident, il n'empêche pas un agent
+décidé de lire ces mots de passe. Ne cochez « Lisible par la CLI » que sur des
+comptes de test.
 
 ## Agent SSH : se connecter sans clé sur le disque
 

@@ -162,11 +162,31 @@ El JSON contiene un objeto por cuenta: `name`, `username`, `password`. Con
 archivo debe estar ignorado por git y se escribe legible solo por ti (`0600`).
 
 - Hace falta una sesión `physalis login`: un token de máquina (`sv_…`) no lee
-  estas cuentas, y una sesión de agente IA tampoco.
+  estas cuentas. Una sesión de agente IA no las lee en claro; puede
+  **usarlas** con `physalis run --accounts` (ver más abajo).
 - Mismos derechos que el botón "Revelar" de la interfaz; cada cuenta devuelta
   aparece en el registro de auditoría (`ACCOUNT_REVEAL`, vía la sesión CLI).
 - Las cuentas no autorizadas nunca se devuelven: la CLI solo indica cuántas
   hay, para que sepas qué marcar.
+
+### Inyectar las cuentas en un comando: `physalis run --accounts`
+
+En lugar de escribir un archivo, `physalis run --accounts` añade las cuentas
+legibles por la CLI a las variables del comando, junto a los secretos:
+
+```bash
+physalis run --accounts -- npm run test:e2e
+physalis run --accounts --tag test -- npx playwright test
+```
+
+Cada cuenta da dos variables, `<CUENTA>_USERNAME` y `<CUENTA>_PASSWORD`
+("Admin CR" → `ADMIN_CR_USERNAME`, `ADMIN_CR_PASSWORD`). Un secreto con el mismo
+nombre tiene prioridad, y la CLI lo indica. Las contraseñas se ocultan junto con
+los secretos cuando el enmascaramiento está activo (`--mask`, siempre para un
+agente IA). Si ninguna cuenta está autorizada, el comando no se lanza.
+
+Es **la única forma de que un agente IA use estas cuentas**, y solo si lo
+permitiste al aprobar su sesión (ver más abajo).
 
 ## Trabajar con un agente IA (Claude Code)
 
@@ -202,6 +222,20 @@ pierde entonces sus colores y sus preguntas interactivas).
 > impedirlo. El enmascaramiento y las reglas de denegación evitan accidentes;
 > lo que realmente limita al agente es su perímetro, elegido por ti y limitado
 > al desarrollo.
+
+**Cuentas de prueba para el agente.** Bajo cada proyecto marcado, la página de
+aprobación propone también **"Cuentas de aplicación"**, desmarcada por defecto
+(solo aparece si el proyecto tiene cuentas legibles por la CLI). Marcada, el
+agente puede lanzar `physalis run --accounts -- <comando>`: recibe las cuentas
+"Legible por la CLI" del proyecto, salvo las vinculadas a un entorno que no sea
+de desarrollo, con las contraseñas ocultas en su salida. No puede lanzar
+`physalis accounts`, que las mostraría en claro. Cada cuenta recibida queda
+registrada como leída por el agente. Una sesión aprobada sin esta casilla no
+tiene acceso: para añadirla, vuelve a lanzar `physalis login --ai`.
+
+Como con los secretos, el enmascaramiento evita accidentes; no impide que un
+agente decidido lea estas contraseñas. Marca "Legible por la CLI" solo en
+cuentas de prueba.
 
 ## Agente SSH: conectarse sin clave en el disco
 
