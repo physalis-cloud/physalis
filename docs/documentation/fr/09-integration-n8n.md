@@ -75,6 +75,13 @@ Pour les workflows personnels ou de prototypage rapide :
 2. **+ Créer un token**, nommer, choisir une expiration.
 3. Copier le token.
 
+> ⚠️ Un UserToken ne couvre que les projets dont vous êtes **membre
+> explicite** (ligne dans l'onglet Membres du projet, non masquée). Un owner ou
+> un admin d'organisation qui voit tous les projets dans l'interface n'y a pas
+> accès par ce token s'il n'en est pas membre : c'est voulu, un token de longue
+> durée reste plus étroit que la session. Pour couvrir plusieurs projets,
+> utilisez un OrgToken.
+
 ## Configurer le credential N8n
 
 Dans N8n : **Credentials → New → Physalis API**.
@@ -186,6 +193,46 @@ automatiquement le nouveau à la prochaine exécution.
    ↓
 [Slack: alerter]
 ```
+
+## Utiliser l'API sans n8n (scripts, Make…)
+
+Le nœud n8n n'est qu'un client de trois routes HTTP, utilisables depuis
+n'importe quel script avec les mêmes tokens (en-tête
+`Authorization: Bearer <token>`) :
+
+| Route | Rôle |
+|---|---|
+| `GET /api/integrations/projects` | Projets accessibles au token, avec leurs environnements (OrgToken : scope `PROJECTS_LIST`) |
+| `GET /api/integrations/credentials` | Secrets, services, comptes applicatifs ou coffre d'équipe, **en clair** |
+| `GET /api/integrations/tags` | Tags utilisés dans un projet (sans valeur) |
+
+Paramètres de `credentials` :
+
+| Paramètre | Description |
+|---|---|
+| `type` | **requis** : `secret`, `service`, `account` ou `team_vault` |
+| `project` | **requis** sauf pour `team_vault` : slug du projet |
+| `env` | **requis** si `type=secret` |
+| `collection` | **requis** si `type=team_vault` : slug de la collection |
+| `tag` | filtre par tag exact |
+| `key` | filtre par nom de clé (`secret`, `team_vault`) |
+
+```bash
+# Les comptes de test d'un projet, un objet par compte
+curl -fsS -H "Authorization: Bearer $PHYSALIS_TOKEN" \
+  "https://<votre-instance>/api/integrations/credentials?project=mon-projet&type=account&tag=test" \
+  | jq '[.items[] | {name, email: .username, password}]'
+```
+
+La réponse a la forme `{ "type": "…", "items": [ … ] }`, avec les champs
+décrits plus haut. Erreurs : `400` (paramètre manquant), `401` (token
+invalide), `403` (projet, environnement ou scope hors du token), `404`
+(projet introuvable), `429` (plus de 120 requêtes par minute et par token).
+
+> 💡 Pour un développeur sur son poste, la [CLI](cli) est plus simple :
+> `physalis run` pour les secrets, `physalis accounts` pour les comptes de
+> test cochés « Lisible par la CLI », avec une session courte plutôt qu'un
+> token de longue durée.
 
 ## Limites de sécurité
 

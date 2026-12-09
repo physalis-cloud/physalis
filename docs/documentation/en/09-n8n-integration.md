@@ -74,6 +74,12 @@ For personal or rapid-prototyping workflows:
 2. **+ Create a token**, give it a name, choose an expiration.
 3. Copy the token.
 
+> ⚠️ A UserToken only covers projects you are an **explicit member** of (a
+> row in the project's Members tab, not hidden). An organisation owner or
+> admin who sees every project in the interface cannot reach them with this
+> token unless they are a member: this is deliberate, a long-lived token stays
+> narrower than the session. To cover several projects, use an OrgToken.
+
 ## Configure the N8n credential
 
 In N8n: **Credentials → New → Physalis API**.
@@ -183,6 +189,44 @@ the new one on the next run.
    ↓
 [Slack: alert]
 ```
+
+## Using the API without n8n (scripts, Make…)
+
+The n8n node is only a client of three HTTP routes, usable from any script
+with the same tokens (`Authorization: Bearer <token>` header):
+
+| Route | Purpose |
+|---|---|
+| `GET /api/integrations/projects` | Projects the token can access, with their environments (OrgToken: `PROJECTS_LIST` scope) |
+| `GET /api/integrations/credentials` | Secrets, services, application accounts or team vault, **in plaintext** |
+| `GET /api/integrations/tags` | Tags used in a project (no values) |
+
+`credentials` parameters:
+
+| Parameter | Description |
+|---|---|
+| `type` | **required**: `secret`, `service`, `account` or `team_vault` |
+| `project` | **required** except for `team_vault`: project slug |
+| `env` | **required** if `type=secret` |
+| `collection` | **required** if `type=team_vault`: collection slug |
+| `tag` | filter by exact tag |
+| `key` | filter by key name (`secret`, `team_vault`) |
+
+```bash
+# A project's test accounts, one object per account
+curl -fsS -H "Authorization: Bearer $PHYSALIS_TOKEN" \
+  "https://<your-instance>/api/integrations/credentials?project=my-project&type=account&tag=test" \
+  | jq '[.items[] | {name, email: .username, password}]'
+```
+
+The response looks like `{ "type": "…", "items": [ … ] }`, with the fields
+described above. Errors: `400` (missing parameter), `401` (invalid token),
+`403` (project, environment or scope outside the token), `404` (project not
+found), `429` (more than 120 requests per minute per token).
+
+> 💡 For a developer on their own machine, the [CLI](cli) is simpler:
+> `physalis run` for secrets, `physalis accounts` for test accounts ticked
+> "Readable by the CLI", with a short session rather than a long-lived token.
 
 ## Security limits
 
