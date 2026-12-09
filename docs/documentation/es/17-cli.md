@@ -118,8 +118,9 @@ con secretos ausentes.
 ## Trabajar sin conexión: `physalis pull`
 
 `physalis run` necesita la red. Para programar sin conexión, `physalis pull`
-escribe el `.env` del proyecto. Es el **único** comando que escribe secretos en
-claro en el disco, así que está acotado:
+escribe el `.env` del proyecto. Es el único comando, junto con
+`physalis accounts --output`, que escribe secretos en claro en el disco, así que
+está acotado:
 
 - **solo entornos de desarrollo** (`development`, `dev`, `local`, `test`,
   `testing`, `sandbox`): producción y `staging` se rechazan, en la CLI y en
@@ -135,6 +136,37 @@ physalis pull --output .env.local
 ```
 
 Borra el archivo en cuanto ya no lo necesites.
+
+## Cuentas de prueba: `physalis accounts`
+
+Las cuentas de la pestaña **Acceso** de un proyecto (admin de demo, cuentas de
+prueba por rol…) se obtienen con `physalis accounts`, por ejemplo para recrear
+en un equipo nuevo el archivo de cuentas que usan tus pruebas de extremo a
+extremo.
+
+Solo salen las cuentas marcadas **"Legible por la CLI"**. Por defecto, ninguna
+lo está: la pestaña Acceso también guarda cuentas de producción, que una
+sesión CLI no debe llevarse. Para autorizar varias a la vez, pestaña Acceso →
+**Acceso CLI**, marca las cuentas (o añade todas las de una etiqueta) y luego
+**Autorizar la CLI**.
+
+```bash
+physalis accounts                         # JSON en la salida estándar
+physalis accounts --tag test              # solo las cuentas con la etiqueta "test"
+physalis accounts --format env            # ADMIN_USERNAME=… / ADMIN_PASSWORD=…
+physalis accounts --output e2e/accounts.json
+```
+
+El JSON contiene un objeto por cuenta: `name`, `username`, `password`. Con
+`--output`, se aplican las mismas protecciones que con `physalis pull`: el
+archivo debe estar ignorado por git y se escribe legible solo por ti (`0600`).
+
+- Hace falta una sesión `physalis login`: un token de máquina (`sv_…`) no lee
+  estas cuentas, y una sesión de agente IA tampoco.
+- Mismos derechos que el botón "Revelar" de la interfaz; cada cuenta devuelta
+  aparece en el registro de auditoría (`ACCOUNT_REVEAL`, vía la sesión CLI).
+- Las cuentas no autorizadas nunca se devuelven: la CLI solo indica cuántas
+  hay, para que sepas qué marcar.
 
 ## Trabajar con un agente IA (Claude Code)
 

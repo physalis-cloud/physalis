@@ -117,8 +117,9 @@ secrets.
 ## Working offline: `physalis pull`
 
 `physalis run` needs the network. To code without a connection, `physalis pull`
-writes the project's `.env`. It is the **only** command that writes secrets to
-disk in plaintext, so it is guarded:
+writes the project's `.env`. It is the only command, along with
+`physalis accounts --output`, that writes secrets to disk in plaintext, so it
+is guarded:
 
 - **development environments only** (`development`, `dev`, `local`, `test`,
   `testing`, `sandbox`): production and `staging` are refused, by the CLI and
@@ -134,6 +135,35 @@ physalis pull --output .env.local
 ```
 
 Delete the file as soon as you no longer need it.
+
+## Test accounts: `physalis accounts`
+
+The accounts in a project's **Access** tab (demo admin, test accounts per
+role…) can be fetched with `physalis accounts`, for instance to recreate on a
+new machine the accounts file your end-to-end tests use.
+
+Only accounts ticked **"Readable by the CLI"** are returned. None is by
+default: the Access tab also holds production accounts, which a CLI session
+must not carry away. To allow several at once, Access tab → **CLI access**,
+tick the accounts (or add all those with a tag), then **Allow CLI**.
+
+```bash
+physalis accounts                         # JSON on standard output
+physalis accounts --tag test              # only accounts tagged "test"
+physalis accounts --format env            # ADMIN_USERNAME=… / ADMIN_PASSWORD=…
+physalis accounts --output e2e/accounts.json
+```
+
+The JSON holds one object per account: `name`, `username`, `password`. With
+`--output`, the same safeguards as `physalis pull` apply: the file must be
+ignored by git, and it is written readable by you only (`0600`).
+
+- It needs a `physalis login` session: a machine token (`sv_…`) cannot read
+  these accounts, and neither can an AI agent session.
+- Same rights as the "Reveal" button in the interface; each account returned
+  shows up in the audit log (`ACCOUNT_REVEAL`, via the CLI session).
+- Accounts that are not allowed are never returned: the CLI only tells you how
+  many there are, so you know what to tick.
 
 ## Working with an AI agent (Claude Code)
 

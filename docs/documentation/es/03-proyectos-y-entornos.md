@@ -113,6 +113,10 @@ Esta pestaña agrupa las **referencias no secretas** relacionadas con el proyect
   cuenta puede **vincularse a un entorno** (frontend) o a un **servicio**
   (backend): su URL se deriva del vínculo (la extensión la propone entonces en la
   página correcta).
+  Una cuenta marcada **"Legible por la CLI"** se obtiene con
+  `physalis accounts` (ver [CLI](cli)); por defecto, ninguna lo está. El
+  botón **Acceso CLI** de la sección permite marcar varias a la vez (todas, o
+  todas las de una etiqueta).
 
 Aquí es donde se documenta "cómo conectarse a este proyecto manualmente",
 sin contaminar los secretos inyectados en tiempo de ejecución.

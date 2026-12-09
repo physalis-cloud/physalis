@@ -121,8 +121,9 @@ des secrets manquants.
 ## Travailler hors ligne : `physalis pull`
 
 `physalis run` a besoin du réseau. Pour coder sans connexion, `physalis pull`
-écrit le `.env` du projet. C'est la **seule** commande qui écrit des secrets en
-clair sur le disque, donc elle est encadrée :
+écrit le `.env` du projet. C'est la seule commande, avec
+`physalis accounts --output`, qui écrit des secrets en clair sur le disque, donc
+elle est encadrée :
 
 - **environnements de développement uniquement** (`development`, `dev`,
   `local`, `test`, `testing`, `sandbox`) : la production et `staging` sont
@@ -138,6 +139,37 @@ physalis pull --output .env.local
 ```
 
 Supprimez le fichier dès que vous n'en avez plus besoin.
+
+## Comptes de test : `physalis accounts`
+
+Les comptes de l'onglet **Accès** d'un projet (admin de démo, comptes de test
+par rôle…) se récupèrent avec `physalis accounts`, par exemple pour recréer
+sur un nouveau poste le fichier des comptes qu'utilisent vos tests de bout en
+bout.
+
+Seuls sortent les comptes cochés **« Lisible par la CLI »**. Par défaut, aucun
+ne l'est : l'onglet Accès sert aussi à ranger des comptes de production, qu'une
+session CLI ne doit pas emporter. Pour en autoriser plusieurs d'un coup,
+onglet Accès → **Accès CLI**, cochez les comptes (ou ajoutez tous ceux d'un
+tag), puis **Autoriser la CLI**.
+
+```bash
+physalis accounts                         # JSON sur la sortie standard
+physalis accounts --tag test              # seulement les comptes du tag « test »
+physalis accounts --format env            # ADMIN_USERNAME=… / ADMIN_PASSWORD=…
+physalis accounts --output e2e/accounts.json
+```
+
+Le JSON contient un objet par compte : `name`, `username`, `password`. Avec
+`--output`, mêmes garde-fous que `physalis pull` : le fichier doit être ignoré
+par git, et il est écrit lisible par vous seul (`0600`).
+
+- Il faut une session `physalis login` : un token machine (`sv_…`) ne lit pas
+  ces comptes, et une session d'agent IA non plus.
+- Mêmes droits que le bouton « Révéler » de l'interface ; chaque compte rendu
+  apparaît dans le journal d'audit (`ACCOUNT_REVEAL`, via la session CLI).
+- Les comptes non autorisés ne sont jamais rendus : la CLI dit seulement
+  combien il y en a, pour que vous sachiez quoi cocher.
 
 ## Travailler avec un agent IA (Claude Code)
 

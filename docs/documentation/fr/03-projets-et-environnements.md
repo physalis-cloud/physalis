@@ -111,6 +111,10 @@ Cet onglet regroupe les **références non-secrètes** liées au projet :
   applicatifs (admin Strapi, super-user PostgreSQL…) chiffrés. Un compte peut
   être **lié à un environnement** (frontend) ou à un **service** (backend) :
   son URL en découle (l'extension le propose alors sur la bonne page).
+  Un compte coché **« Lisible par la CLI »** se récupère avec
+  `physalis accounts` (voir [CLI](cli)) ; par défaut, aucun ne l'est. Le
+  bouton **Accès CLI** de la section permet d'en cocher plusieurs d'un coup
+  (tous, ou tous ceux d'un tag).
 
 C'est l'endroit où vous documentez « comment se connecter à ce projet
 manuellement », sans polluer les secrets injectés au runtime.

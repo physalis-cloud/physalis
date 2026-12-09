@@ -111,6 +111,10 @@ This tab groups **non-secret references** related to the project:
   application users (Strapi admin, PostgreSQL super-user…). An account can be
   **linked to an environment** (frontend) or a **service** (backend): its URL
   follows from the link (the extension then offers it on the right page).
+  An account ticked **"Readable by the CLI"** can be fetched with
+  `physalis accounts` (see [CLI](cli)); none is by default. The section's
+  **CLI access** button lets you tick several at once (all of them, or all
+  those with a tag).
 
 This is where you document "how to connect to this project manually",
 without polluting the runtime-injected secrets.
