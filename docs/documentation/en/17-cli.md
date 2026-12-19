@@ -23,6 +23,13 @@ npm install -g physalis-cli
 
 Node.js 18 or later. The CLI has no dependencies.
 
+`physalis --version` prints the installed version. At most once a day, the CLI
+checks whether a newer one exists and says so at the end of your commands,
+with the update command (`npm install -g physalis-cli@latest`). It does not do
+this in CI, in a script or in an AI agent's shell; `PHYSALIS_NO_UPDATE_CHECK=1`
+silences it. The **Account → Security → CLI sessions** page also shows each
+session's version and flags those whose CLI needs updating (from CLI 0.5.2).
+
 ## Signing in: one session for all your projects
 
 ```bash
