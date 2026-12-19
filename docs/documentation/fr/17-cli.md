@@ -191,12 +191,11 @@ aucun compte n'est autorisé, la commande n'est pas lancée.
 C'est **la seule façon pour un agent IA d'utiliser ces comptes**, et seulement
 si vous l'avez permis en approuvant sa session (voir ci-dessous).
 
-## Travailler avec un agent IA (Claude Code)
+## Travailler avec un agent IA (Claude Code, Hermes, Codex…)
 
 Un agent de code a **sa propre session**, distincte de la vôtre.
 
 ```bash
-physalis ai-rules            # règles de refus à coller dans .claude/settings.json
 physalis login --ai          # à lancer depuis VOTRE terminal
 ```
 
@@ -212,8 +211,38 @@ projets et environnements que l'agent peut lire :
   coupe seule depuis **Compte → Sécurité → Sessions CLI**, qui affiche ce
   qu'elle peut lire.
 
-Dans le shell de l'agent (Claude Code pose `CLAUDECODE=1`), la CLI **n'utilise
-que la session IA**, jamais la vôtre.
+Dans le shell de l'agent, la CLI **n'utilise que la session IA**, jamais la
+vôtre, et refuse tout ce qui afficherait une valeur : `physalis export`,
+`pull`, `accounts`, `secrets get` et `secrets --reveal` (`physalis secrets` ne
+montre que les noms). L'agent **utilise** les secrets avec `physalis run`, il
+ne les lit pas.
+
+La CLI reconnaît d'office ces agents, par la variable qu'ils posent dans les
+commandes qu'ils lancent ; `physalis whoami` affiche celui qu'elle a reconnu :
+
+| Agent | Variable |
+|---|---|
+| Claude Code | `CLAUDECODE=1` |
+| Hermes Agent | `HERMES_AGENT=true`, `AI_AGENT=hermes-agent` |
+| OpenCode | `OPENCODE=1`, `AI_AGENT=opencode` |
+| Codex CLI | `CODEX_THREAD_ID` |
+| Gemini CLI | `GEMINI_CLI=1` |
+| Goose | `GOOSE_TERMINAL=1` |
+| Cline (terminal VS Code) | `CLINE_ACTIVE=true` |
+| Cursor | `CURSOR_AGENT=1` |
+
+Pour un autre agent (Aider, Copilot, Windsurf…), posez `PHYSALIS_AGENT=1` dans
+l'environnement de son terminal, puis vérifiez avec `physalis whoami`.
+
+Si votre agent a une liste de refus, ajoutez-y au moins la lecture de
+`~/.physalis/`. Pour Claude Code, `physalis ai-rules` donne les règles à coller
+dans `.claude/settings.json` ; pour Hermes, c'est `approvals.deny` dans
+`~/.hermes/config.yaml`. Si l'agent exécute ses commandes ailleurs que sur
+votre poste (conteneur Docker, serveur SSH), la CLI et `physalis login --ai`
+doivent y être.
+
+N'ouvrez pas votre propre session sur le compte système où tourne l'agent : il
+lui suffirait de retirer sa variable pour s'en servir.
 
 Chez l'agent, `physalis run` **masque d'office** les valeurs dans la sortie :
 un `printenv` accidentel n'affiche que `<masqué par Physalis>`. Vous pouvez

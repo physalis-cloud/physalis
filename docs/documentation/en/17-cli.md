@@ -185,12 +185,11 @@ allowed, the command is not started.
 This is **the only way for an AI agent to use these accounts**, and only if you
 allowed it when approving its session (see below).
 
-## Working with an AI agent (Claude Code)
+## Working with an AI agent (Claude Code, Hermes, Codex…)
 
 A coding agent has **its own session**, separate from yours.
 
 ```bash
-physalis ai-rules            # deny rules to paste into .claude/settings.json
 physalis login --ai          # run it from YOUR terminal
 ```
 
@@ -206,8 +205,38 @@ environments the agent may read:
   can be revoked on its own from **Account → Security → CLI sessions**, which
   shows what it can read.
 
-In the agent's shell (Claude Code sets `CLAUDECODE=1`), the CLI **only uses the
-AI session**, never yours.
+In the agent's shell, the CLI **only uses the AI session**, never yours, and
+refuses anything that would display a value: `physalis export`, `pull`,
+`accounts`, `secrets get` and `secrets --reveal` (`physalis secrets` only shows
+the names). The agent **uses** secrets through `physalis run`; it does not read
+them.
+
+The CLI recognises these agents out of the box, by the variable they set in the
+commands they run; `physalis whoami` shows which one it recognised:
+
+| Agent | Variable |
+|---|---|
+| Claude Code | `CLAUDECODE=1` |
+| Hermes Agent | `HERMES_AGENT=true`, `AI_AGENT=hermes-agent` |
+| OpenCode | `OPENCODE=1`, `AI_AGENT=opencode` |
+| Codex CLI | `CODEX_THREAD_ID` |
+| Gemini CLI | `GEMINI_CLI=1` |
+| Goose | `GOOSE_TERMINAL=1` |
+| Cline (VS Code terminal) | `CLINE_ACTIVE=true` |
+| Cursor | `CURSOR_AGENT=1` |
+
+For any other agent (Aider, Copilot, Windsurf…), set `PHYSALIS_AGENT=1` in its
+terminal environment, then check with `physalis whoami`.
+
+If your agent has a deny list, add at least reading `~/.physalis/` to it. For
+Claude Code, `physalis ai-rules` prints the rules to paste into
+`.claude/settings.json`; for Hermes, use `approvals.deny` in
+`~/.hermes/config.yaml`. If the agent runs its commands somewhere other than
+your machine (Docker container, SSH server), the CLI and `physalis login --ai`
+must be there.
+
+Do not open your own session on the system account the agent runs under: it
+would only have to remove its variable to use it.
 
 For the agent, `physalis run` **masks** the values in the output by default:
 an accidental `printenv` only shows `<masqué par Physalis>`. You can enable the
