@@ -9,6 +9,40 @@ pendant la mise à jour. Lisez-les avant de lancer `docker compose up -d`.
 
 ---
 
+## [1.7.2] — 2026-12-25
+
+Version de correctifs de sécurité, sans changement fonctionnel ni migration de
+base. Mettez à jour avec le `docker-compose.yml` de cette version : il épingle
+la nouvelle image par son empreinte (`@sha256:…`).
+
+### Sécurité
+
+- `next` monte en 15.5.29, ce qui ferme
+  [GHSA-2464-fhr4-w9xw](https://github.com/advisories/GHSA-2464-fhr4-w9xw)
+  (critique : exécution de code par l'optimisation d'images, sur les Linux à
+  base glibc),
+  [GHSA-p3m5-59mp-jv5r](https://github.com/advisories/GHSA-p3m5-59mp-jv5r)
+  (déni de service par les Server Actions) et
+  [GHSA-7qx7-33qx-rqx2](https://github.com/advisories/GHSA-7qx7-33qx-rqx2),
+  [GHSA-f3mh-rxg3-f5g2](https://github.com/advisories/GHSA-f3mh-rxg3-f5g2),
+  [GHSA-pc58-hwjq-p385](https://github.com/advisories/GHSA-pc58-hwjq-p385).
+- `sanitize-html` monte en 2.18.2, ce qui ferme quatre contournements du
+  filtrage HTML :
+  [GHSA-8g6g-w2rq-xcmc](https://github.com/advisories/GHSA-8g6g-w2rq-xcmc),
+  [GHSA-374f-7chj-9948](https://github.com/advisories/GHSA-374f-7chj-9948),
+  [GHSA-cv27-6wvh-8x7j](https://github.com/advisories/GHSA-cv27-6wvh-8x7j) et
+  [GHSA-x3q4-9hxx-gx8m](https://github.com/advisories/GHSA-x3q4-9hxx-gx8m).
+- Dépendances indirectes : `follow-redirects` 1.16.3 (en-têtes d'authentification
+  transmis lors d'une redirection), `axios` 1.23.0, `domutils` 4.1.2,
+  `effect` 3.22.6 et `semver` 7.8.6 (dénis de service).
+- Outillage de développement (`vite`, `cross-spawn`, `esbuild`, `minimatch`…) mis
+  à jour. Il n'est pas dans l'image publiée.
+
+> ℹ️ L'image publiée est sous Alpine (musl) et embarque déjà un `sharp` corrigé
+> depuis la 1.7.1 : elle ne remplit pas les conditions de la faille critique de
+> `next`. Une installation compilée depuis les sources sur un Linux glibc doit
+> être mise à jour sans attendre.
+
 ## [1.7.1] — 2026-10-11
 
 Version de correctifs de sécurité, sans changement fonctionnel ni migration de
