@@ -9,7 +9,7 @@ pendant la mise à jour. Lisez-les avant de lancer `docker compose up -d`.
 
 ---
 
-## [1.7.2] — 2026-12-25
+## [1.7.2] — 2026-12-30
 
 Version de correctifs de sécurité, sans changement fonctionnel ni migration de
 base. Mettez à jour avec le `docker-compose.yml` de cette version : il épingle
