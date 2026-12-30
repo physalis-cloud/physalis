@@ -313,8 +313,10 @@ interfaz y limitado a un proyecto y un entorno, pasado por la variable
 PHYSALIS_TOKEN=sv_… physalis run -p mi-proyecto -e production -- npm run build
 ```
 
-Un token de máquina **no caduca**: sigue siendo válido hasta que se revoca en
-la interfaz.
+Un token de máquina sigue siendo válido hasta que se revoca en la interfaz,
+salvo que le ponga una **fecha de fin** (un año como máximo), al crearlo o más
+tarde. Pasada esa fecha, se rechaza: sustitúyalo antes. En self-host, la fecha
+de fin llega con la versión 1.8.
 
 ## Lo que la CLI protege, y lo que no
 

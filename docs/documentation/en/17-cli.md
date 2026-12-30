@@ -309,8 +309,10 @@ interface and limited to one project and one environment, passed through the
 PHYSALIS_TOKEN=sv_… physalis run -p my-project -e production -- npm run build
 ```
 
-A machine token **does not expire**: it stays valid until it is revoked in the
-interface.
+A machine token stays valid until it is revoked in the interface, unless you
+give it an **end date** (one year at most), when you create it or later. After
+that date it is refused: replace it before then. On self-hosted instances, the
+end date arrives with version 1.8.
 
 ## What the CLI protects, and what it doesn't
 
