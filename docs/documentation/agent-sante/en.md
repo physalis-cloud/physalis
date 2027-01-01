@@ -9,9 +9,9 @@ shown by Physalis, compare them: they must be identical.
 
 | Version | SHA-256 fingerprint of `install.sh` |
 |---|---|
-| 0.1.0 | `ce42a604055cd4649279584a0521cee8d6abf952575e263c49cfd47f2ff622c2` |
+| 0.1.1 | `1a2e243ec81edd740a07bd0b40fdd6f2e4dcd0956b71d74a72ee2d8b65034f65` |
 
-Address: `https://github.com/physalis-cloud/physalis-sante-agent/releases/download/v0.1.0/install.sh`
+Address: `https://github.com/physalis-cloud/physalis-sante-agent/releases/download/v0.1.1/install.sh`
 
 **If the address or the fingerprint differs, do not install** and write to us at
 [contact@argoweb.fr](mailto:contact@argoweb.fr).
@@ -20,8 +20,8 @@ Address: `https://github.com/physalis-cloud/physalis-sante-agent/releases/downlo
 
 ```bash
 cd "$(mktemp -d)" &&
-curl -fsSLO https://github.com/physalis-cloud/physalis-sante-agent/releases/download/v0.1.0/install.sh &&
-echo "ce42a604055cd4649279584a0521cee8d6abf952575e263c49cfd47f2ff622c2  install.sh" | sha256sum -c
+curl -fsSLO https://github.com/physalis-cloud/physalis-sante-agent/releases/download/v0.1.1/install.sh &&
+echo "1a2e243ec81edd740a07bd0b40fdd6f2e4dcd0956b71d74a72ee2d8b65034f65  install.sh" | sha256sum -c
 ```
 
 The expected answer is `install.sh: OK`. The installer then checks that the package is signed with

@@ -9,9 +9,9 @@ muestra Physalis, compárelas: deben ser idénticas.
 
 | Versión | Huella SHA-256 de `install.sh` |
 |---|---|
-| 0.1.0 | `ce42a604055cd4649279584a0521cee8d6abf952575e263c49cfd47f2ff622c2` |
+| 0.1.1 | `1a2e243ec81edd740a07bd0b40fdd6f2e4dcd0956b71d74a72ee2d8b65034f65` |
 
-Dirección: `https://github.com/physalis-cloud/physalis-sante-agent/releases/download/v0.1.0/install.sh`
+Dirección: `https://github.com/physalis-cloud/physalis-sante-agent/releases/download/v0.1.1/install.sh`
 
 **Si la dirección o la huella es distinta, no lo instale** y escríbanos a
 [contact@argoweb.fr](mailto:contact@argoweb.fr).
@@ -20,8 +20,8 @@ Dirección: `https://github.com/physalis-cloud/physalis-sante-agent/releases/dow
 
 ```bash
 cd "$(mktemp -d)" &&
-curl -fsSLO https://github.com/physalis-cloud/physalis-sante-agent/releases/download/v0.1.0/install.sh &&
-echo "ce42a604055cd4649279584a0521cee8d6abf952575e263c49cfd47f2ff622c2  install.sh" | sha256sum -c
+curl -fsSLO https://github.com/physalis-cloud/physalis-sante-agent/releases/download/v0.1.1/install.sh &&
+echo "1a2e243ec81edd740a07bd0b40fdd6f2e4dcd0956b71d74a72ee2d8b65034f65  install.sh" | sha256sum -c
 ```
 
 La respuesta esperada es `install.sh: OK`. Después, el propio instalador comprueba que el paquete
