@@ -9,9 +9,9 @@ muestra Physalis, compárelas: deben ser idénticas.
 
 | Versión | Huella SHA-256 de `install.sh` |
 |---|---|
-| 0.1.1 | `1a2e243ec81edd740a07bd0b40fdd6f2e4dcd0956b71d74a72ee2d8b65034f65` |
+| 0.2.0 | `be6e630dc5a81ab8dc74f8579e837796cb39ed6d4b3cd006913276e4cd073f4e` |
 
-Dirección: `https://github.com/physalis-cloud/physalis-sante-agent/releases/download/v0.1.1/install.sh`
+Dirección: `https://github.com/physalis-cloud/physalis-sante-agent/releases/download/v0.2.0/install.sh`
 
 **Si la dirección o la huella es distinta, no lo instale** y escríbanos a
 [contact@argoweb.fr](mailto:contact@argoweb.fr).
@@ -20,13 +20,36 @@ Dirección: `https://github.com/physalis-cloud/physalis-sante-agent/releases/dow
 
 ```bash
 cd "$(mktemp -d)" &&
-curl -fsSLO https://github.com/physalis-cloud/physalis-sante-agent/releases/download/v0.1.1/install.sh &&
-echo "1a2e243ec81edd740a07bd0b40fdd6f2e4dcd0956b71d74a72ee2d8b65034f65  install.sh" | sha256sum -c
+curl -fsSLO https://github.com/physalis-cloud/physalis-sante-agent/releases/download/v0.2.0/install.sh &&
+echo "be6e630dc5a81ab8dc74f8579e837796cb39ed6d4b3cd006913276e4cd073f4e  install.sh" | sha256sum -c
 ```
 
 La respuesta esperada es `install.sh: OK`. Después, el propio instalador comprueba que el paquete
 está firmado con la clave de Physalis, y se detiene si no lo está. Huella de esa clave:
 `SHA256:Uwhxp+DZoM+NMpzxEYYcuZQWPCeTNRL5OZVnF0hCZkE`
+
+## Vigilar los accesos (opcional)
+
+La vigilancia está apagada tras la instalación. Usted la activa, y la detiene, en el servidor:
+
+```bash
+sudo /usr/local/lib/physalis-sante/physalis-sante-maj --activer-veille
+sudo /usr/local/lib/physalis-sante/physalis-sante-maj --arreter-veille
+```
+
+Cada 15 minutos, envía a Physalis lo que es nuevo:
+
+- las conexiones SSH con éxito: cuenta, método, huella de la clave, **dirección IP** y hora;
+- lo que permitiría a un intruso quedarse: cuentas, claves SSH, derechos de administración, tareas
+  programadas y servicios;
+- los programas iniciados desde una carpeta temporal o la memoria, o con el nombre de un minero conocido.
+
+Nunca envía el comentario de una clave, una línea de comandos ni el contenido de un archivo.
+
+Physalis borra una conexión 90 días después de su última aparición, y un incidente confirmado un año
+después de su tratamiento. Para ver lo que se enviaría: `sudo /usr/local/lib/physalis-sante/physalis-sante-veille --lisible`.
+
+La vigilancia observa y alerta; no bloquea nada.
 
 ## Desinstalar
 
